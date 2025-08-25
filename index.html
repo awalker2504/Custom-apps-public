@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <title>Credit Collapse Risk Tracker</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0f1220"/>
+  <link rel="apple-touch-icon" href="icon-192.png"/>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <header>
+    <h1>Credit Collapse Risk Tracker</h1>
+    <p class="tagline">Monitor UK-focused macro stress signals and map them to actions.</p>
+    <button id="installBtn" class="pwa">Install App</button>
+  </header>
+
+  <main>
+    <section class="controls">
+      <div class="control-group">
+        <label for="profileName">Profile</label>
+        <input id="profileName" type="text" placeholder="UK" />
+        <button id="saveProfile">Save</button>
+        <button id="loadProfile">Load</button>
+        <button id="exportProfile">Export</button>
+        <input id="importFile" type="file" accept="application/json" style="display:none"/>
+        <button id="importProfile">Import</button>
+        <button id="resetAll" class="danger">Reset</button>
+      </div>
+
+      <div class="control-group">
+        <label for="fredKey">FRED API Key</label>
+        <input id="fredKey" type="text" placeholder="Paste FRED API key"/>
+        <button id="saveKeys">Save Keys</button>
+        <button id="testFetch">Fetch UK Data</button>
+      </div>
+
+      <div class="control-group">
+        <button id="snapshot">Snapshot Now</button>
+        <label for="autoSnapshot">Auto-snapshot daily</label>
+        <input id="autoSnapshot" type="checkbox"/>
+      </div>
+    </section>
+
+    <section class="grid" id="grid"></section>
+
+    <section class="notes">
+      <h2>Playbook (Auto-Updates)</h2>
+      <div id="playbook"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Local only by default. Data sources used: Bank Rate via FRED (BOEBASE), CPI via ONS API. Add more in settings.</p>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('service-worker.js');
+      });
+    }
+  </script>
+</body>
+</html>
